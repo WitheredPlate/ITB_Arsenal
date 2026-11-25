@@ -8,6 +8,7 @@
 --== Brute ==--
 -- Cell Cannon
 -- Blasted Wake
+-- Torque Bolt
 
 --== Ranged ==--
 -- Caustic Shells
@@ -40,6 +41,7 @@ local files = {
     "weapons/ffrg_prime_KO_bodyslam.png",
     "weapons/ffrg_brute_splitshot.png",
     "weapons/ffrg_brute_shovecharge.png",
+    "weapons/ffrg_brute_TC_KO_torqueshot.png",
     "weapons/ffrg_ranged_TC_caustic.png",
     "weapons/ffrg_ranged_TC_chainshot.png",
     "weapons/ffrg_science_accelerate.png",
@@ -55,18 +57,14 @@ local files = {
     "effects/ffrg_explo_split_R.png",
     "effects/ffrg_explo_split_D.png",
     "effects/ffrg_explo_split_L.png",
-    "effects/ffrg_explo_splitacid_U.png",
-    "effects/ffrg_explo_splitacid_R.png",
-    "effects/ffrg_explo_splitacid_D.png",
-    "effects/ffrg_explo_splitacid_L.png",
-    "effects/ffrg_explo_pushacid1_U.png",
-    "effects/ffrg_explo_pushacid1_R.png",
-    "effects/ffrg_explo_pushacid1_D.png",
-    "effects/ffrg_explo_pushacid1_L.png",
-    "effects/ffrg_explo_pushmelt_U.png",
-    "effects/ffrg_explo_pushmelt_R.png",
-    "effects/ffrg_explo_pushmelt_D.png",
-    "effects/ffrg_explo_pushmelt_L.png",
+    "effects/ffrg_explo_splitacidic_U.png",
+    "effects/ffrg_explo_splitacidic_R.png",
+    "effects/ffrg_explo_splitacidic_D.png",
+    "effects/ffrg_explo_splitacidic_L.png",
+    "effects/ffrg_explo_pushacidic1_U.png",
+    "effects/ffrg_explo_pushacidic1_R.png",
+    "effects/ffrg_explo_pushacidic1_D.png",
+    "effects/ffrg_explo_pushacidic1_L.png",
     "effects/ffrg_shotup_acid.png",
     "effects/ffrg_shotup_chainshot_0_0.png",
     "effects/ffrg_shotup_chainshot_0_1.png",
@@ -97,6 +95,8 @@ local files = {
     "effects/ffrg_body_slam_fail_left.png",
     "effects/ffrg_body_slam_fail_right.png",
     "effects/ffrg_body_slam_tip.png",
+    "effects/ffrg_shot_torque_0.png",
+    "effects/ffrg_shot_torque_1.png",
     "combat/icons/ffrg_icon_overboost_glow.png",
     "combat/icons/ffrg_icon_overboost_miss.png",
     "combat/icons/ffrg_icon_overboost_glance.png",
@@ -215,53 +215,33 @@ ANIMS.ffrg_Explo_Split_2 = ANIMS.ffrg_Explo_Split_1:new{
 ANIMS.ffrg_Explo_Split_3 = ANIMS.ffrg_Explo_Split_0:new{
     Image = "effects/ffrg_explo_split_L.png"
 }
-ANIMS.ffrg_Explo_SplitAcid_0 = ANIMS.ffrg_Explo_Split_0:new{
-    Image = "effects/ffrg_explo_splitacid_U.png"
+ANIMS.ffrg_Explo_SplitAcidic_0 = ANIMS.ffrg_Explo_Split_0:new{
+    Image = "effects/ffrg_explo_splitacidic_U.png"
 }
-ANIMS.ffrg_Explo_SplitAcid_1 = ANIMS.ffrg_Explo_Split_1:new{
-    Image = "effects/ffrg_explo_splitacid_R.png"
+ANIMS.ffrg_Explo_SplitAcidic_1 = ANIMS.ffrg_Explo_Split_1:new{
+    Image = "effects/ffrg_explo_splitacidic_R.png"
 }
-ANIMS.ffrg_Explo_SplitAcid_2 = ANIMS.ffrg_Explo_Split_2:new{
-    Image = "effects/ffrg_explo_splitacid_D.png"
+ANIMS.ffrg_Explo_SplitAcidic_2 = ANIMS.ffrg_Explo_Split_2:new{
+    Image = "effects/ffrg_explo_splitacidic_D.png"
 }
-ANIMS.ffrg_Explo_SplitAcid_3 = ANIMS.ffrg_Explo_Split_3:new{
-    Image = "effects/ffrg_explo_splitacid_L.png"
+ANIMS.ffrg_Explo_SplitAcidic_3 = ANIMS.ffrg_Explo_Split_3:new{
+    Image = "effects/ffrg_explo_splitacidic_L.png"
 }
-ANIMS.ffrg_Explo_PushAcid1_0 = ANIMS.explopush1_0:new{
-    Image = "effects/ffrg_explo_pushacid1_U.png"
+ANIMS.ffrg_Explo_PushAcidic1_0 = ANIMS.explopush1_0:new{
+    Image = "effects/ffrg_explo_pushacidic1_U.png"
 }
-ANIMS.ffrg_Explo_PushAcid1_1 = ANIMS.explopush1_1:new{
-    Image = "effects/ffrg_explo_pushacid1_R.png"
+ANIMS.ffrg_Explo_PushAcidic1_1 = ANIMS.explopush1_1:new{
+    Image = "effects/ffrg_explo_pushacidic1_R.png"
 }
-ANIMS.ffrg_Explo_PushAcid1_2 = ANIMS.explopush1_2:new{
-    Image = "effects/ffrg_explo_pushacid1_D.png"
+ANIMS.ffrg_Explo_PushAcidic1_2 = ANIMS.explopush1_2:new{
+    Image = "effects/ffrg_explo_pushacidic1_D.png"
 }
-ANIMS.ffrg_Explo_PushAcid1_3 = ANIMS.explopush1_3:new{
-    Image = "effects/ffrg_explo_pushacid1_L.png"
+ANIMS.ffrg_Explo_PushAcidic1_3 = ANIMS.explopush1_3:new{
+    Image = "effects/ffrg_explo_pushacidic1_L.png"
 }
 
 -- Caustic Shells --
-ANIMS.ffrg_ExploPushMelt_0 = Animation:new{
-    Image = "effects/ffrg_explo_pushmelt_U.png",
-    NumFrames = 8,
-    Time = 0.05,
-    PosX = -11,
-    PosY = -21
-}
-ANIMS.ffrg_ExploPushMelt_1 = ANIMS.ffrg_ExploPushMelt_0:new{
-    Image = "effects/ffrg_explo_pushmelt_R.png",
-    PosY = 1
-}
-ANIMS.ffrg_ExploPushMelt_2 = ANIMS.ffrg_ExploPushMelt_0:new{
-    Image = "effects/ffrg_explo_pushmelt_D.png",
-    PosX = -45,
-    PosY = 1
-}
-ANIMS.ffrg_ExploPushMelt_3 = ANIMS.ffrg_ExploPushMelt_0:new{
-    Image = "effects/ffrg_explo_pushmelt_L.png",
-    PosX = -45
-}
-ANIMS.ffrg_ExploMelt_0 = ANIMS.ffrg_ExploPushMelt_0:new{
+ANIMS.ffrg_ExploMelt_0 = ANIMS.ffrg_ExploAcidPush_0:new{
     PosX = -19,
     PosY = -11
 }
@@ -383,6 +363,20 @@ ANIMS.ffrg_ShadUp_ChainShot_1_1 = ANIMS.ffrg_ShotUp_ChainShot_1_1:new{
     Image = "effects/ffrg_shadup_chainshot_1_1.png"
 }
 
+-- Torque Bolt --
+ANIMS.ffrg_Shot_Torque_0 = Animation:new{
+    Image = "effects/ffrg_shot_torque_0.png",
+    PosX = -10,
+    PosY = 4,
+    NumFrames = 4,
+    Time = 0.04,
+    Loop = true
+}
+ANIMS.ffrg_Shot_Torque_1 = ANIMS.ffrg_Shot_Torque_0:new{
+    Image = "effects/ffrg_shot_torque_1.png"
+}
+-----------------
+
 --////////////////////////////////--
 
 
@@ -393,6 +387,16 @@ ANIMS.ffrg_ShadUp_ChainShot_1_1 = ANIMS.ffrg_ShotUp_ChainShot_1_1:new{
 --//           Weapons          //--
 --////////////////////////////////--
 
+
+local function ttrg_DirRotate(dir, rot)
+    if rot == 1 then
+        return (dir + 1)%4
+    elseif dir == 0 then
+        return 3
+    else
+        return dir - 1
+    end
+end
 
 ---------------
 -- Body Slam --
@@ -688,8 +692,8 @@ ffrg_Brute_SplitShot_A = ffrg_Brute_SplitShot:new{
     Acid = true,
     ProjectileArt = "effects/ffrg_shot_splitacid",
     InitialHitSound = "props/acid_splash",
-    SplitAnim = "ffrg_Explo_SplitAcid_",
-    HitAnim = "ffrg_Explo_PushAcid1_"
+    SplitAnim = "ffrg_Explo_SplitAcidic_",
+    HitAnim = "ffrg_Explo_PushAcidic1_"
 }
 ffrg_Brute_SplitShot_B = ffrg_Brute_SplitShot:new{
     UpgradeDescription = "Increases damage by 1.",
@@ -700,8 +704,8 @@ ffrg_Brute_SplitShot_AB = ffrg_Brute_SplitShot:new{
     Damage = 2,
     ProjectileArt = "effects/ffrg_shot_splitacid",
     InitialHitSound = "props/acid_splash",
-    SplitAnim = "ffrg_Explo_SplitAcid_",
-    HitAnim = "ffrg_Explo_PushAcid1_"
+    SplitAnim = "ffrg_Explo_SplitAcidic_",
+    HitAnim = "ffrg_Explo_PushAcidic1_"
 }
 
 Weapon_Texts.ffrg_Brute_SplitShot_Upgrade1 = "Add Acid"
@@ -909,6 +913,184 @@ function ffrg_Brute_ShoveCharge:GetSkillEffect(p1,p2)
 end
 
 
+-----------------
+-- Torque Bolt --
+-----------------
+
+ffrg_Brute_TC_KO_TorqueShot = Skill:new{
+    Name = "Torque Bolt",
+    Description = "Fire a rotating projectile that ricochets each time it kills a target.",
+    Class = "Brute",
+    Icon = "weapons/ffrg_brute_TC_KO_torqueshot.png",
+    LaunchSound = "weapons/back_shot",
+    HitSound = "impact/generic/explosion",
+    RicochetSound = "weapons/ricochet",
+    ProjectileAnimation = "ffrg_Shot_Torque_",
+    RicochetAnimation = "ffrg_airflip_",
+    FinalAnimation = "ffrg_exploflip_",
+    OnKill = "Ricochet",
+    PathSize = INT_MAX,
+    Upgrades = 2,
+    Damage = 1,
+    TwoClick = true,
+    FriendlyDamage = true,
+    BuildingDamage = true,
+    UpgradeCost = {1,3},
+    TipImage = {
+        Unit = Point(1,3),
+        Enemy1_Damaged = Point(1,1),
+        Enemy2_Damaged = Point(3,1),
+        Enemy3 = Point(3,2),
+        Queued3 = Point(2,2),
+        Target = Point(1,1),
+        Second_Click = Point(2,1),
+        CustomEnemy = "Firefly1",
+        Length = 5
+    }
+}
+
+ffrg_Brute_TC_KO_TorqueShot_A = ffrg_Brute_TC_KO_TorqueShot:new{
+    UpgradeDescription = "Allied Units and Buildings will no longer take damage from this attack.",
+    FriendlyDamage = false,
+    BuildingDamage = false,
+    TipImage = {
+        Unit = Point(1,3),
+        Enemy1_Damaged = Point(1,1),
+        Enemy2_Damaged = Point(3,1),
+        Building = Point(3,2),
+        Target = Point(1,1),
+        Second_Click = Point(2,1),
+        CustomEnemy = "Scorpion1",
+        Length = 5
+    }
+}
+ffrg_Brute_TC_KO_TorqueShot_B = ffrg_Brute_TC_KO_TorqueShot:new{
+    UpgradeDescription = "Increases damage by 1.",
+    Damage = 2,
+    TipImage = {
+        Unit = Point(1,3),
+        Enemy1_Damaged = Point(1,1),
+        Enemy2_Damaged = Point(3,1),
+        Enemy3 = Point(3,2),
+        Target = Point(1,1),
+        Second_Click = Point(2,1),
+        CustomEnemy = "Hornet2",
+        Length = 5
+    }
+}
+ffrg_Brute_TC_KO_TorqueShot_AB = ffrg_Brute_TC_KO_TorqueShot:new{
+    FriendlyDamage = false,
+    BuildingDamage = false,
+    Damage = 2,
+    TipImage = {
+        Unit = Point(1,3),
+        Enemy1_Damaged = Point(1,1),
+        Enemy2_Damaged = Point(3,1),
+        Building = Point(3,2),
+        Target = Point(1,1),
+        Second_Click = Point(2,1),
+        CustomEnemy = "Hornet2",
+        Length = 5
+    }
+}
+
+Weapon_Texts.ffrg_Brute_TC_KO_TorqueShot_Upgrade1 = "Friendly Immune"
+Weapon_Texts.ffrg_Brute_TC_KO_TorqueShot_Upgrade2 = "+1 Damage"
+
+function ffrg_Brute_TC_KO_TorqueShot:GetSkillEffect(p1,p2)
+    local ret = SkillEffect()
+    local target = GetProjectileEnd(p1,p2)
+    local damage = ffrg_Rotate.RotateDamage(target, 1, {damage = self.Damage, icon = false})
+    if Board:IsDeadly(damage,Board:GetPawn(p1) or Pawn) then damage.bKO_Effect = true end
+    ret:AddProjectile(damage,"",FULL_DELAY)
+    return ret
+end
+
+function ffrg_Brute_TC_KO_TorqueShot:GetSecondTargetArea(p1,p2)
+    local ret = PointList()
+    local dir = GetDirection(p2-p1)
+    local target = GetProjectileEnd(p1,p2)
+    for rot = 0, 1 do
+        local curr = target + DIR_VECTORS[ttrg_DirRotate(dir, rot)]
+        if Board:IsValid(curr) then ret:push_back(curr) else ret:push_back(target) end
+    end
+    return ret
+end
+
+function ffrg_Brute_TC_KO_TorqueShot:GetFinalEffect(p1,p2,p3)
+    local ret = SkillEffect()
+    local dir = GetDirection(p2-p1)
+    local final = GetProjectileEnd(p1,p2)
+    -- Side visal air pushes. Cool effect but doesn't fit weapon
+--     for taga = 0, 1 do
+--         local tagat = ttrg_DirRotate(dir, taga)
+--         local curr = p1 + DIR_VECTORS[tagat]
+--         if Board:IsValid(curr) then
+--             ret:AddScript("Board:AddAnimation("..curr:GetString()..",\"exploout0_"..tagat.."\",1)")
+--         end
+--     end
+    local offset_dir = GetDirection(p3-final)
+    local rot = 1
+    if final == p3 then
+        if Board:IsValid(final+DIR_VECTORS[ttrg_DirRotate(dir, 1)]) then rot = 0 end
+    else
+        if dir - offset_dir == 1 or dir - offset_dir == -3 then rot = 0 end
+    end
+    local ko = true
+    local origin = p1
+    local direction = dir
+    local speed = 5
+    local emergency_break = 0
+    local killed = {}
+    while ko == true do
+        emergency_break = emergency_break + 1
+        local step = origin+DIR_VECTORS[direction]
+        if Board:IsValid(step) then
+            local target
+            for i = 1, 7 do
+                if not Board:IsValid(step) then break end
+                target = step
+                if Board:IsBlocked(step,PATH_FLYER) and not killed[step.x.."_"..step.y] then break end
+                step = step + DIR_VECTORS[direction]
+            end
+            local distance = origin:Manhattan(target)
+            local o_origin = origin + Point(0,0)
+            local damage = ffrg_Rotate.RotateDamage(target, rot, {damage = self.Damage})
+            if ( not self.BuildingDamage and Board:IsBuilding(target) ) or ( not self.FriendlyDamage and Board:IsPawnTeam(target,TEAM_PLAYER) ) then
+                damage.iDamage = DAMAGE_ZERO
+                ko = false
+            elseif Board:IsDeadly(damage,Board:GetPawn(p1) or Pawn) and not killed[target.x.."_"..target.y] then
+                damage.bKO_Effect = true
+                origin = target
+                direction = ttrg_DirRotate(direction, rot)
+                killed[target.x.."_"..target.y] = true
+                if not Board:IsValid(origin+DIR_VECTORS[direction]) then
+                    ko = false
+                end
+            else
+                ko = false
+            end
+            speed = speed + 1.5 -- Speeds up with each ricochet
+            if ko then
+                damage.sAnimation = self.RicochetAnimation..rot
+                damage.sSound = self.RicochetSound
+            else
+                damage.sAnimation = self.FinalAnimation..rot
+                damage.sSound = self.HitSound
+            end
+            ffrg_CustomProjectile.AddCustomProjectile(o_origin,target,self.ProjectileAnimation..rot,{speed = speed, ret = ret, damage = damage, directional = false})
+            ret:AddDelay(distance/speed)
+            if ko then ret:AddBounce(target,-1) end
+        else
+            ko = false
+        end
+        if emergency_break >= 100 then LOG("ERROR: ffrg_Brute_TC_KO_TorqueShot EMERGENCY BROKEN") break end
+    end
+
+    return ret
+end
+
+
 --------------------
 -- Caustic Shells --
 --------------------
@@ -923,7 +1105,7 @@ ffrg_Ranged_TC_Caustic = Skill:new{
     MeltSound = "props/acid_splash",
     HitSound = "props/acid_splash",
     AfterSound = "support/acid/death",
-    HitAnim = "ffrg_ExploPushMelt_",
+    HitAnim = "ffrg_ExploAcidPush_",
     MeltAnim = "ffrg_ExploMelt_",
     SelfAnim = "",
     Backmelt = false,
@@ -1030,6 +1212,7 @@ function ffrg_Ranged_TC_Caustic:GetFinalEffect(p1, p2, p3)
     artillery.iAcid = 1
     artillery.sAnimation = self.HitAnim..direction
     artillery.sSound = self.HitSound
+    ret:AddBounce(p1,2)
     ret:AddArtillery(artillery,self.ArtilleryArt,NO_DELAY)
     ret:AddDamage(SoundEffect(Point(-1,-1),self.FireSound))
     if self.Backmelt then
@@ -1068,7 +1251,7 @@ end
 
 ffrg_Ranged_TC_ChainShot = LineArtillery:new{
     Name = "Chain Shot",
-    Description = "Launch an artillery that damages three tiles in a line while damaging and rotating the tile behind the user.",
+    Description = "Launch a dual cannonball that hits a line while striking and rotating the tile behind the user.",
     Class = "Ranged",
     Icon = "weapons/ffrg_ranged_TC_chainshot.png",
     ArtilleryAnimation = "ffrg_ShotUp_ChainShot_",
@@ -1090,6 +1273,7 @@ ffrg_Ranged_TC_ChainShot = LineArtillery:new{
     TipImage = {
         Unit = Point(2,3),
         Enemy1 = Point(2,4),
+        Queued1 = Point(2,3),
         Enemy2 = Point(3,1),
         Enemy3 = Point(2,1),
         Target = Point(2,1),
@@ -1104,6 +1288,7 @@ ffrg_Ranged_TC_ChainShot_A = ffrg_Ranged_TC_ChainShot:new{
     TipImage = {
         Unit = Point(2,3),
         Enemy1 = Point(2,4),
+        Queued1 = Point(2,3),
         Enemy2 = Point(2,1),
         Building = Point(3,1),
         Target = Point(2,1),
@@ -1121,26 +1306,18 @@ ffrg_Ranged_TC_ChainShot_AB = ffrg_Ranged_TC_ChainShot:new{
     TipImage = {
         Unit = Point(2,3),
         Enemy1 = Point(2,4),
+        Queued1 = Point(2,3),
         Enemy2 = Point(2,1),
         Building = Point(3,1),
         Target = Point(2,1),
         Second_Click = Point(3,4),
+        CustomEnemy = "Bouncer2",
         Length = 5
     }
 }
 
 Weapon_Texts.ffrg_Ranged_TC_ChainShot_Upgrade1 = "Buildings Immune"
 Weapon_Texts.ffrg_Ranged_TC_ChainShot_Upgrade2 = "+1 Damage"
-
-local function ttrg_DirRotate(dir, rot)
-    if rot == 1 then
-        return (dir + 1)%4
-    elseif dir == 0 then
-        return 3
-    else
-        return dir - 1
-    end
-end
 
 function ffrg_CustomProjectile_ChainShotHeightMap(portion)
     return (1-(((2*portion)-1)^2))*72
@@ -1290,7 +1467,7 @@ ffrg_Science_Accelerate = Skill:new{
     SelfAccelerate = false,
     Force = 1,
     Upgrades = 2,
-    UpgradeCost = {2,3},
+    UpgradeCost = {2,2},
     TipImage = {
         Unit = Point(2,2),
         Enemy1 = Point(2,1),
@@ -1330,7 +1507,7 @@ local FFRG_PUSHERS = {
 }
 
 local function dir_rotate(dir, rev)
-    if rev then
+    if rev == 1 then
         dir = dir - 1
         if dir == -1 then dir = 3 end
     else
@@ -1352,6 +1529,7 @@ end
 function ffrg_Science_Accelerate:GetSkillEffect(p1,p2)
     local ret = SkillEffect()
     local damages = {}
+    local rev = 0
     for i = DIR_START, DIR_END do
         local curr = p1 + DIR_VECTORS[i]
         local damage
@@ -1360,14 +1538,11 @@ function ffrg_Science_Accelerate:GetSkillEffect(p1,p2)
         else
             damage = SpaceDamage(curr,0)
         end
-        local rev = false
         local change = p2 - p1
         for i, mod in ipairs(FFRG_PUSHERS) do
             if mod == change then
                 if i > 4 then
-                    rev = true
-                else
-                    rev = false
+                    rev = 1
                 end
             end
         end
@@ -1381,6 +1556,7 @@ function ffrg_Science_Accelerate:GetSkillEffect(p1,p2)
         damage.sAnimation = self.Animation..dir
         table.insert(damages,damage)
     end
+    ret:AddScript("Board:AddAnimation("..p1:GetString()..",\"ffrg_airflip_"..rev.."\",1)")
     ret:AddDelay(0.1)
     ret:AddBounce(p1,-1)
     if self.SelfAccelerate then

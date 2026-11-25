@@ -79,6 +79,94 @@ ANIMS["ffrg_CustomPsion_Lost_"..FFRG_LEADER_HASTE] = Animation:new{
 --////////////////////////////////--
 
 
+-------------------
+-- Metamorphoses --
+-------------------
+
+ffrg_ShellRevive1 = SelfTarget:new{
+	Name = "Foul Metamorphosis",
+	Description = "Revive into a Snail.",
+	Class = "Enemy",
+	RevivePawn = "ffrg_SnailRevive1",
+	ReviveSound = "/enemy/dung_1/spawn_rock",
+	BaseAnim = "ffrg_snail1",
+	Ignite = false,
+	TipImage = {
+		Unit = Point(2,2),
+		Target = Point(2,2),
+		CustomPawn = "ffrg_Shell1",
+		Length = 4
+	}
+}
+
+function ffrg_ShellRevive1:GetTargetArea(point)
+	local ret = PointList()
+	ret:push_back(point)
+	return ret
+end
+
+function ffrg_ShellRevive1:GetTargetScore(point)
+	return 10
+end
+
+function ffrg_ShellRevive1:GetSkillEffect(p1,p2)
+    local ret = SkillEffect()
+	local spawn = SpaceDamage(p1,0)
+	spawn.sPawn = self.RevivePawn
+	ret:AddSound(self.ReviveSound)
+	ret:AddScript("Board:RemovePawn("..p1:GetString()..")")
+	ret:AddDamage(spawn)
+	if self.Ignite then
+		ret:AddDelay(0.36)
+		ret:AddSound("/impact/generic/explosion_large")
+		for i = DIR_START, DIR_END do
+			local curr = p1+DIR_VECTORS[i]
+			if Board:IsValid(curr) then
+				local fire = SpaceDamage(curr,0)
+				fire.sAnimation = "explo_fire1"
+				fire.iFire = 1
+				ret:AddDamage(fire)
+			end
+			ret:AddDelay(0.09)
+		end
+	else
+		ret:AddDelay(0.72)
+	end
+	ret:AddScript("if Board:IsPawnSpace("..p1:GetString()..") then Board:GetPawn("..p1:GetString().."):SetCustomAnim(\""..self.BaseAnim.."\") end")
+    return ret
+end
+
+ffrg_ShellRevive2 = ffrg_ShellRevive1:new{
+	Name = "Rancid Metamorphosis",
+	Description = "Revive into an Alpha Snail.",
+	RevivePawn = "ffrg_SnailRevive2",
+	ReviveAnim = "ffrg_Revive_Snail2",
+	BaseAnim = "ffrg_snail2",
+	BaseImageOffset = 1,
+	TipImage = {
+		Unit = Point(2,2),
+		Target = Point(2,2),
+		CustomPawn = "ffrg_Shell2",
+		Length = 4
+	}
+}
+ffrg_ShellReviveB = ffrg_ShellRevive1:new{
+	Name = "Volcanic Metamorphosis",
+	Description = "Revive into a Snail Leader and set all adjacent tiles on Fire.",
+	RevivePawn = "ffrg_SnailReviveBoss",
+	ReviveAnim = "ffrg_Revive_SnailB",
+	BaseAnim = "ffrg_snailB",
+	BaseImageOffset = 2,
+	Ignite = true,
+	TipImage = {
+		Unit = Point(2,2),
+		Target = Point(2,2),
+		CustomPawn = "ffrg_ShellBoss",
+		Length = 4
+	}
+}
+
+
 ----------------------
 -- Mercurial Spores --
 ----------------------

@@ -49,7 +49,9 @@ if ffrg_arsenal_dialog_setting == "full" then
 							local space = pawn:GetSpace()
 							local target = pawn:GetQueuedTarget()
 							local offset = target-space
-							if Board:IsValid(space) and target and target ~= Point(-1,-1) then
+							if not Board:IsValid(space) then
+								targetingRegistry[id] = nil
+							elseif target and target ~= Point(-1,-1) then
 								if targetingRegistry[id] and targetingRegistry[id] ~= offset then
 									local id2 = math.random(0,2)
 									local event = VoiceEvent("Vek_Flip",id2,id2)

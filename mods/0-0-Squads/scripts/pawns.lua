@@ -58,6 +58,13 @@ local files = {
     "ffrg_mech_gale_w_broken.png",
     "ffrg_mech_gale_ns.png",
     "ffrg_mech_gale_h.png",
+    "ffrg_mech_clockwork.png",
+    "ffrg_mech_clockwork_a.png",
+    "ffrg_mech_clockwork_w.png",
+    "ffrg_mech_clockwork_broken.png",
+    "ffrg_mech_clockwork_w_broken.png",
+    "ffrg_mech_clockwork_ns.png",
+    "ffrg_mech_clockwork_h.png",
 }
 
 for _, file in ipairs(files) do
@@ -230,7 +237,7 @@ ANIMS.ffrg_mech_galea = ANIMS.MechUnit:new{
 ANIMS.ffrg_mech_gale_broken = ANIMS.MechUnit:new{
     Image = "units/player/ffrg_mech_gale_broken.png",
     PosX = -15,
-    PosY = -2
+    PosY = 2
 }
 ANIMS.ffrg_mech_galew_broken = ANIMS.MechUnit:new{
     Image = "units/player/ffrg_mech_gale_w_broken.png",
@@ -239,6 +246,37 @@ ANIMS.ffrg_mech_galew_broken = ANIMS.MechUnit:new{
 }
 ANIMS.ffrg_mech_gale_ns = ANIMS.MechIcon:new{
     Image = "units/player/ffrg_mech_gale_ns.png"
+}
+
+--== Clockwork Mech ==--
+ANIMS.ffrg_mech_clockwork = ANIMS.MechIcon:new{
+    Image = "units/player/ffrg_mech_clockwork.png",
+    PosX = -17,
+    PosY = 3
+}
+ANIMS.ffrg_mech_clockworka = ANIMS.MechUnit:new{
+    Image = "units/player/ffrg_mech_clockwork_a.png",
+    PosX = -17,
+    PosY = 3,
+    NumFrames = 4
+}
+ANIMS.ffrg_mech_clockwork_broken = ANIMS.MechUnit:new{
+    Image = "units/player/ffrg_mech_clockwork_broken.png",
+    PosX = -17,
+    PosY = 4
+}
+ANIMS.ffrg_mech_clockworkw = ANIMS.MechIcon:new{
+    Image = "units/player/ffrg_mech_clockwork_w.png",
+    PosX = -17,
+    PosY = 12
+}
+ANIMS.ffrg_mech_clockworkw_broken = ANIMS.MechIcon:new{
+    Image = "units/player/ffrg_mech_clockwork_w_broken.png",
+    PosX = -17,
+    PosY = 13
+}
+ANIMS.ffrg_mech_clockwork_ns = ANIMS.MechIcon:new{
+    Image = "units/player/ffrg_mech_clockwork_ns.png"
 }
 
 
@@ -298,8 +336,8 @@ modApi:addPalette({
     PlateDark      = {50, 63, 61},		--main dark
     PlateOutline   = {18, 24, 23},		--main outline
     PlateShadow    = {17, 12, 7},		--metal dark
-    BodyColor      = {40, 34, 29},	    --metal mid
-    BodyHighlight  = {83, 72, 61},      --metal light
+    BodyColor      = {46, 39, 33},	    --metal mid
+    BodyHighlight  = {91, 79, 67},      --metal light
 })
 local eminencePalette = modApi:getPaletteImageOffset("ffrg_EminenceColors")
 
@@ -334,14 +372,8 @@ ffrg_ArchonMech = Pawn:new{
     Massive = true,
     LargeShield = true,
 }
+AddPawnName("ffrg_ArchonMech")
 
--- ffrg_Traitor.AddTrait(
---     "pawn_type",
---     "ffrg_ArchonMech",
---     "Postmortal",
---     "This unit will create a Shell on this tile upon death.",
---     ""
--- )
 
 -------------------
 -- Splitter Mech --
@@ -360,6 +392,7 @@ ffrg_SplitterMech = Pawn:new{
     ImpactMaterial = IMPACT_METAL,
     Massive = true,
 }
+AddPawnName("ffrg_SplitterMech")
 
 ------------------
 -- Vitriol Mech --
@@ -378,6 +411,7 @@ ffrg_VitriolMech = Pawn:new{
     ImpactMaterial = IMPACT_METAL,
     Massive = true,
 }
+AddPawnName("ffrg_VitriolMech")
 
 ----------------
 -- Blast Mech --
@@ -396,6 +430,7 @@ ffrg_BlastMech = Pawn:new{
     ImpactMaterial = IMPACT_METAL,
     Massive = true,
 }
+AddPawnName("ffrg_BlastMech")
 
 ------------------
 -- Shackle Mech --
@@ -414,6 +449,7 @@ ffrg_ShackleMech = Pawn:new{
     ImpactMaterial = IMPACT_METAL,
     Massive = true,
 }
+AddPawnName("ffrg_ShackleMech")
 
 ---------------
 -- Gale Mech --
@@ -433,6 +469,26 @@ ffrg_GaleMech = Pawn:new{
     Flying = true,
     Massive = true,
 }
+AddPawnName("ffrg_GaleMech")
+
+--------------------
+-- Clockwork Mech --
+--------------------
+
+ffrg_ClockworkMech = Pawn:new{
+    Name = "Clockwork Mech",
+    Class = "Brute",
+    Health = 2,
+    MoveSpeed = 3,
+    Image = "ffrg_mech_clockwork",
+    ImageOffset = eminencePalette,
+    SkillList = { "ffrg_Brute_TC_KO_TorqueShot", "ffrg_Support_Overclock" },
+    SoundLocation = "/support/vip_truck/",
+    DefaultTeam = TEAM_PLAYER,
+    ImpactMaterial = IMPACT_METAL,
+    Massive = true,
+}
+AddPawnName("ffrg_ClockworkMech")
 
 
 --////////////////////////////////--

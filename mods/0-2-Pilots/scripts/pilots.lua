@@ -40,9 +40,6 @@ end
 --////////////////////////////////--
 
 
-local tooltips = require(path .."scripts/libs/tooltip")
-
-
 ----------------
 -- Finn Smith --
 ----------------
@@ -58,13 +55,8 @@ local pilot_stable = {
     Blacklist = {"Pain","Move","Adrenaline"},
 }
 
-tooltips.Add(
-    "ffrg_Stable",
-    PilotSkill(
-        "Unyielding",
-        "Mech gains Stable and +1 Move."
-    )
-)
+modApi:setText("Pilot_ffrg_Stable_Title","Unyielding")
+modApi:setText("Pilot_ffrg_Stable_Text","Mech gains Stable and +1 Move.")
 
 if Personality["ffrg_Stable"] then
     Personality["ffrg_Stable"]:AddDialogTable(dialog_stable)

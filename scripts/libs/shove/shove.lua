@@ -397,10 +397,21 @@ local function ffrg_ShoveCharge(p1, p2, speed, impact_damage, delay, anim_type, 
     local backspace = p2-DIR_VECTORS[dir]
     local id
     local queued
+    local queued_origin
+    local smoke_reset
+    local pType
     if Board:IsPawnSpace(p1) then
         local pawn = Board:GetPawn(p1)
         id = pawn:GetId()
         queued = pawn:GetQueuedTarget()
+        if queued and queued ~= Point(-1,-1) then
+            pType = _G[pawn:GetType()]
+            if pType and not pType.IgnoreSmoke then
+                smoke_reset = pawn:GetType()
+                charger:AddScript(smoke_reset..".IgnoreSmoke = true")
+            end
+        end
+        if pawn.GetQueuedOrigin then queued_origin = true end
     end
     charge:push_back(p1)
     for i = 1, distance do
@@ -418,8 +429,8 @@ local function ffrg_ShoveCharge(p1, p2, speed, impact_damage, delay, anim_type, 
     ffrg_WorldConstants:setSpeed(charger,(speed+6)*0.04)
     charger:AddCharge(charge,NO_DELAY)
     ffrg_WorldConstants:resetSpeed(charger)
+    charger:AddScript("Board:GetPawn("..id.."):SetSpace("..p1:GetString()..")")
     if queued and queued ~= Point(-1,-1) and id then
-        charger:AddScript("Board:GetPawn("..id.."):SetSpace("..p1:GetString()..")")
         charger:AddScript("Board:GetPawn("..id.."):SetQueuedTarget("..queued:GetString()..")")
     end
     -- FORCE 5: charger:AddDelay((1.36*(distance-1)+1.458)/(speed+6))
@@ -438,13 +449,23 @@ local function ffrg_ShoveCharge(p1, p2, speed, impact_damage, delay, anim_type, 
         charger:AddScript("if Board and not Board:IsTipImage() then ffrg_Shove.events.onShoveBumpDamage:dispatch(GetCurrentMission(),"..backspace:GetString()..","..impact_damage..") end")
         charger:AddScript("ffrg_SeriousDamage.InflictSeriousDamage("..impact_damage..","..p2:GetString()..",{force = true, type = \"bump\"})")
         charger:AddScript("ffrg_SeriousDamage.InflictSeriousDamage("..impact_damage..","..backspace:GetString()..",{force = true, type = \"bump\"})")
+    else
+        charger:AddScript("Board:GetPawn("..id.."):SetSpace("..p2:GetString()..")")
     end
     if queued and queued ~= Point(-1,-1) and id then
         if impact_damage > 0 then
             charger:AddScript("Board:GetPawn("..id.."):SetQueuedTarget("..(queued+(DIR_VECTORS[dir]*(distance-1))):GetString()..")")
+            if queued_origin then
+                charger:AddScript("Board:GetPawn("..id.."):SetQueuedOrigin("..backspace:GetString()..")")
+            end
         else
-            charger:AddScript("Board:GetPawn("..id.."):SetSpace("..p2:GetString()..")")
             charger:AddScript("Board:GetPawn("..id.."):SetQueuedTarget("..(queued+(DIR_VECTORS[dir]*distance)):GetString()..")")
+            if queued_origin then
+                charger:AddScript("Board:GetPawn("..id.."):SetQueuedOrigin("..p2:GetString()..")")
+            end
+        end
+        if smoke_reset then
+            charger:AddScript(smoke_reset..".IgnoreSmoke = false")
         end
     end
 
@@ -507,6 +528,10 @@ local function ffrg_ApplyShove(point, dir, force, config)
         if type == "" or type == "kill" or type == "impact" or ( type == "miss" and travelled > 0 ) then
             local final = point + DIR_VECTORS[dir]*travelled
             if config.ret and config.mode ~= "instant" then
+                if not Board:IsTipImage() and not Board:IsBusy() then
+                    Passive_ForceAmp.Passive = "Passive_ForceAlt"
+                    config.ret:AddScript("ffrg_MultihitForceSet()")
+                end
                 config.ret:AddScript("ttrg_Shove.ShoveCharge("..point:GetString()..","..final:GetString()..","..speed..","..impact_damage..","..config.delay..",\""..config.standard_anim.."\","..tostring(lethal_terrain)..")")
                 for _, bouncer in ipairs(config.bounce_data) do
                     if bouncer.bounce and bouncer.bounce_type and bouncer.bounce ~= 0 then
@@ -637,6 +662,8 @@ if not ffrg_Shove or ( modApi:isVersion(ffrg_Shove.version, VERSION) and ffrg_Sh
  --[[    Overseer    ]] ffrg_Shove.events = {}
  --[[      Event     ]] ffrg_Shove.events.onShoveBumpDamage = Event()
 
+ --[[     Global     ]] ffrg_Shove.FORCE_DEATH = FORCE_DEATH
+
 end
 local function ffrg_onModsInitialized()
 if ffrg_Shove.version == VERSION and not ffrg_Shove.initialized then
@@ -645,7 +672,6 @@ if ffrg_Shove.version == VERSION and not ffrg_Shove.initialized then
  --[[ Initialization ]] ffrg_Shove.initialized = true
 
  --[[     Global     ]] ffrg_Shove.Shove = ffrg_ApplyShove
- --[[     Global     ]] ffrg_Shove.FORCE_DEATH = FORCE_DEATH
  --[[    Technical   ]] ttrg_Shove.ShoveCharge = ffrg_ShoveCharge
  --[[    Technical   ]] ttrg_Shove.ShoveAnim = ffrg_ShoveAnim
  --[[    Technical   ]] ttrg_Shove.ShoveBounce = ffrg_ShoveBounce

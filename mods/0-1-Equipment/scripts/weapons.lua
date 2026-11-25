@@ -31,6 +31,8 @@ local files = {
     "weapons/ffrg_science_TC_multishove.png",
     "weapons/ffrg_support_overdrivemove.png",
     "weapons/ffrg_support_overdrivebash.png",
+    "weapons/ffrg_passive_momentum.png",
+    "weapons/ffrg_passive_burnamp.png",
     "effects/ffrg_explo_palmswipe_U.png",
     "effects/ffrg_explo_palmswipe_D.png",
     "effects/ffrg_explo_palmswipe_L.png",
@@ -52,7 +54,22 @@ local files = {
     "effects/ffrg_shotup_net_0.png",
     "effects/ffrg_shotup_net_1.png",
     "effects/ffrg_shadup_net_0.png",
-    "effects/ffrg_shadup_net_1.png"
+    "effects/ffrg_shadup_net_1.png",
+    "combat/ffrg_burn_alert.png"
+}
+
+for _, file in ipairs(files) do
+    modApi:appendAsset("img/".. file, imagePath .. file)
+end
+
+ANIMS.ffrg_Burn_alert = Animation:new{
+    Image = "combat/ffrg_burn_alert.png",
+    NumFrames = 5,
+    Frames = {0,1,2,3,4},
+    Lengths = {0.9,0.025,0.025,0.025,0.025},
+    Loop = false,
+    PosX = 3,
+    PosY = -39
 }
 
 -- Unused (Probably for Pneumatic Pincers?) --
@@ -117,7 +134,7 @@ ANIMS.ffrg_ShotUp_Net_0 = Animation:new{
     Frames = {0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,4,5,6,7,8,9,10,11,8,9,10,11,8},
     Lengths = {0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.04,0.06,0.07,0.07,0.07,0.07,0.08,0.08,0.09,0.09,0.09,0.1,1},
     PosX = -47,
-    PosY = -16,
+    PosY = -14,
     Loop = false
 }
 ANIMS.ffrg_ShotUp_Net_1 = ANIMS.ffrg_ShotUp_Net_0:new{
@@ -170,10 +187,6 @@ ANIMS.ffrg_Explo_Rake_3_2 = ANIMS.ffrg_Explo_Rake_0_1:new{
     Image = "effects/ffrg_explo_rake_L_2.png"
 }
 
-for _, file in ipairs(files) do
-    modApi:appendAsset("img/".. file, imagePath .. file)
-end
-
 
 --////////////////////////////////--
 
@@ -204,10 +217,11 @@ ffrg_Prime_TC_DoubleFist = Skill:new{
     UpgradeCost = {2,2},
     TipImage = {
         Unit = Point(2,2),
-        Enemy = Point(2,3),
-        Enemy2 = Point(2,1),
-        Target = Point(2,3),
-        Second_Click = Point(2,1)
+        Enemy1 = Point(2,1),
+        Queued1 = Point(2,2),
+        Enemy2 = Point(3,2),
+        Target = Point(2,1),
+        Second_Click = Point(3,2)
     }
 }
 
@@ -272,10 +286,11 @@ ffrg_Prime_HeavyShove = Skill:new{
     Animation = "ffrg_Explo_Saturn_",
     LaunchSound = "props/smoke_flood",
     PathSize = 1,
+    Limited = 2,
     Force = 4,
-    PowerCost = 1,
-    Upgrades = 1,
-    UpgradeCost = {4},
+    PowerCost = 2,
+    Upgrades = 2,
+    UpgradeCost = {1,3},
     TipImage = {
         Unit = Point(2,4),
         Enemy = Point(2,3),
@@ -286,11 +301,20 @@ ffrg_Prime_HeavyShove = Skill:new{
 }
 
 ffrg_Prime_HeavyShove_A = ffrg_Prime_HeavyShove:new{
+    UpgradeDescription = "Increases uses per battle by 1.",
+    Limited = 3
+}
+ffrg_Prime_HeavyShove_B = ffrg_Prime_HeavyShove:new{
     UpgradeDescription = "Increase force to infinite.\nKill on impact.",
     Force = ffrg_Shove.FORCE_DEATH
 }
+ffrg_Prime_HeavyShove_AB = ffrg_Prime_HeavyShove:new{
+    Limited = 3,
+    Force = ffrg_Shove.FORCE_DEATH
+}
 
-Weapon_Texts.ffrg_Prime_HeavyShove_Upgrade1 = "Singularity"
+Weapon_Texts.ffrg_Prime_HeavyShove_Upgrade1 = "+1 Use"
+Weapon_Texts.ffrg_Prime_HeavyShove_Upgrade2 = "Singularity"
 
 function ffrg_Prime_HeavyShove:GetSkillEffect(p1, p2)
     local ret = SkillEffect()
@@ -327,36 +351,62 @@ ffrg_Ranged_TC_Net = LineArtillery:new{
     Animation = "ffrg_Explo_Net_",
     AccelerateAlly = false,
     TwoClick = true,
-    Upgrades = 1,
-    UpgradeCost = {2},
+    Limited = 2,
+    Upgrades = 2,
+    UpgradeCost = {2,2},
     TipImage = {
         Unit = Point(2,4),
-        Enemy = Point(2,1),
+        Enemy1 = Point(2,1),
+        Queued1 = Point(1,1),
         Enemy2 = Point(3,1),
         Enemy3 = Point(2,0),
         Target = Point(2,1),
-        Second_Click = Point(1,3),
         Mountain = Point(2,3),
+        Second_Click = Point(1,3),
+        CustomEnemy = "Burnbug2",
         Length = 5
     }
 }
 
 ffrg_Ranged_TC_Net_A = ffrg_Ranged_TC_Net:new{
+    UpgradeDescription = "Removes use restriction in battles.",
+    Limited = 0
+}
+ffrg_Ranged_TC_Net_B = ffrg_Ranged_TC_Net:new{
     UpgradeDescription = "Applies Acceleration when targeting allies.",
     AccelerateAlly = true,
     TipImage = {
         Unit = Point(2,4),
-        Enemy = Point(2,1),
+        Enemy1 = Point(2,1),
+        Queued1 = Point(1,1),
         Enemy2 = Point(2,0),
         Friendly = Point(3,1),
         Target = Point(2,1),
         Mountain = Point(2,3),
         Second_Click = Point(1,3),
+        CustomEnemy = "Burnbug2",
+        Length = 5
+    }
+}
+ffrg_Ranged_TC_Net_AB = ffrg_Ranged_TC_Net:new{
+    Limited = 0,
+    AccelerateAlly = true,
+    TipImage = {
+        Unit = Point(2,4),
+        Enemy1 = Point(2,1),
+        Queued1 = Point(1,1),
+        Enemy2 = Point(2,0),
+        Friendly = Point(3,1),
+        Target = Point(2,1),
+        Mountain = Point(2,3),
+        Second_Click = Point(1,3),
+        CustomEnemy = "Burnbug2",
         Length = 5
     }
 }
 
-Weapon_Texts.ffrg_Ranged_TC_Net_Upgrade1 = "Accelerate Ally"
+Weapon_Texts.ffrg_Ranged_TC_Net_Upgrade1 = "Unlimited Uses"
+Weapon_Texts.ffrg_Ranged_TC_Net_Upgrade2 = "Accelerate Ally"
 
 function ffrg_Ranged_TC_Net:GetSkillEffect(p1, p2)
     local ret = SkillEffect()
@@ -813,8 +863,10 @@ ffrg_Support_OverdriveBash = Skill:new{
     UpgradeCost = {2},
     TipImage = {
         Unit = Point(2,3),
-        Enemy = Point(2,2),
-        Target = Point(2,2)
+        Enemy1 = Point(2,2),
+        Queued1 = Point(2,3),
+        Target = Point(2,2),
+        CustomEnemy = "Firefly2"
     }
 }
 ffrg_Support_OverdriveBash_A = ffrg_Support_OverdriveBash:new{
@@ -843,6 +895,100 @@ function ffrg_Support_OverdriveBash:GetSkillEffect(p1,p2)
     ret:AddDamage(overclock)
 	return ret
 end
+
+
+---------------------
+-- Induction Coils --
+---------------------
+
+ffrg_Passive_BurnAmp = PassiveSkill:new{
+    Name = "Induction Coils",
+    Description = "All Vek take +1 damage from Fire.",
+    Class = "",
+    Icon = "weapons/ffrg_passive_burnamp.png",
+    Passive = "ffrg_Passive_BurnAmp",
+    PathSize = INT_MAX,
+    PowerCost = 2,
+    TipImage = {
+        Unit = Point(2,3),
+        Enemy = Point(2,2),
+        Fire = Point(2,2),
+        Target = Point(2,2),
+    }
+}
+
+function ffrg_Passive_BurnAmp:GetSkillEffect(p1, p2)
+	local ret = SkillEffect()
+	ret:AddScript("Board:GetPawn(Point(2,2)):ModifyHealth(-2,true,0)")
+    local anim = SpaceDamage(p2,0)
+    anim.sAnimation = "ffrg_Burn_alert"
+    ret:AddDamage(anim)
+	return ret
+end
+
+local last_attack_order = 0
+local current_attack_order = 0
+local fire_loop_stopper = false
+
+local function ffrg_onMissionUpdate(mission)
+    if IsPassiveSkill("ffrg_Passive_BurnAmp") then
+        last_attack_order = current_attack_order
+        current_attack_order = Board:GetAttackOrder()
+    end
+end
+
+local function ffrg_onPawnDamaged(mission,pawn,damageTaken)
+    if IsPassiveSkill("ffrg_Passive_BurnAmp") and not fire_loop_stopper and last_attack_order == 1 and ( Board:GetBusyState() == 1 or Board:GetBusyState() == 6 ) and pawn:IsFire() and pawn:GetTeam() == TEAM_ENEMY and damageTaken == 1 and pawn:GetHealth() > 0 then
+        local pTable = _G[pawn:GetType()]
+        if pTable and pTable.DefaultFaction == FACTION_DEFAULT then -- Only damage vek
+            fire_loop_stopper = true
+            if pawn:GetHealth() == 1 then pawn:Kill(false)
+            else pawn:ModifyHealth(-1,true,0) end
+            modApi:runLater(function() modApi:runLater(function() fire_loop_stopper = false end) end)
+        end
+    end
+end
+modapiext.events.onPawnDamaged:subscribe(ffrg_onPawnDamaged)
+modApi.events.onMissionUpdate:subscribe(ffrg_onMissionUpdate)
+
+
+------------------------
+-- Momentum Conserver --
+------------------------
+
+ffrg_Passive_Momentum = PassiveSkill:new{
+    Name = "Momentum Conserver",
+    Description = "Mechs are Accelerated on turns they do not move.",
+    Class = "",
+    Icon = "weapons/ffrg_passive_momentum.png",
+    Passive = "ffrg_Passive_Momentum",
+    PathSize = INT_MAX,
+    PowerCost = 1,
+    TipImage = {
+        Unit = Point(3,2),
+        Friendly = Point(1,3),
+        Target = Point(1,1),
+        Length = 3.5
+    }
+}
+
+function ffrg_Passive_Momentum:GetSkillEffect(p1, p2)
+	local ret = SkillEffect()
+    ret:AddMove(Board:GetPath(Point(1,3), Point(1,1), PATH_GROUND), FULL_DELAY)
+    ret.effect:back().bHide = true
+    ret:AddDelay(0.25)
+    local accelerate = ffrg_ActionsPlus.AccelerateDamage(Point(3,2))
+    accelerate.bHide = true
+    ret:AddDamage(accelerate)
+	return ret
+end
+
+local function ffrg_onPatientTrigger(pawn)
+    if IsPassiveSkill("ffrg_Passive_Momentum") then
+        ffrg_ActionsPlus.Accelerate(pawn)
+    end
+end
+ffrg_PilotFactory.events.onPatientTrigger:subscribe(ffrg_onPatientTrigger)
 
 
 --////////////////////////////////--

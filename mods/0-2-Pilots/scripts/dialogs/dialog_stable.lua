@@ -25,10 +25,10 @@
 --//          Character         //--
 --////////////////////////////////--
 
---## Finn Smith, the vast majority of the time, is serious and views the situation at hand for what it is, a serious conflict with hundreds of lives at stake.
---## However, occasionally when he has what he sees as a golden opportunity to do so, Finn will attempt to make humorous remarks. His jokes are best described as "dad jokes" and are almost always focused on low-quality puns.
+--## Finn Smith acts much like a hero in an action movie, where even though his actions are fairly focused and his language is very "military," it almost seems like he's always playing it up for the camera.
+--## When he has what he sees as a golden opportunity to do so, Finn will attempt to crack jokes. His jokes are best described as "dad jokes" and are almost always focused on low-quality puns.
 --## He is extremely mission-oriented and utilitarianistic, and is willing to sacrifice lives to obtain an advantage he knows will allow him to or increase his chances of saving more lives later.
---## Finn has a problematically large ego, and believes himself capable of accomplishing almost anything he sets his mind to. However, this is a clinically-diagnosed issue that he is fully aware of. Whenever something goes wrong that is realistically his fault, his first instinct is to blame others. Though he typically supresses this urge, he never makes a full circle to place the blame on himself, rather blaming nobody but becoming increasingly frusturated.
+--## Finn has a problematically large ego, and believes himself capable of accomplishing almost anything he sets his mind to. However, this is a clinically-diagnosed issue that he is fully aware of. Whenever something goes wrong that is realistically his fault, his first instinct is to blame others. Though he typically supresses this urge, he never makes a full circle to place the blame on himself, rather blaming nobody or an uncontrollable factor and becoming increasingly frusturated.
 --## Despite his ego, he will say "we" instead of "I" whenever it makes grammatical and logical sense to do so, crediting the whole team with any accomplishments. He is also quick to point out and affirm the virtues of others.
 --## Consistently refers to all others exclusively by first name.
 
@@ -103,7 +103,7 @@ return {
 	},
 	Emerge_Success = {
 		"They're up. I guess we just have to put them back in the ground.",
-		"The Vek are up. Not for long, if I have anything to say on it.",
+		"The Vek are up - not for long, if I have anything to say on it.",
 		"More Vek - keep the pressure on 'em!"
 	},
 	Emerge_FailedMech = {
@@ -119,7 +119,7 @@ return {
 	BotKilled_Self = {
 		"Had to break one of the bots, commander.",
 		"I hope Zenith doesn't get too pissed at me for that.",
-		"The bot was causing problems, unfortunately"
+		"The bot was causing problems, unfortunately."
 	},
 	BotKilled_Obs = {
 		"I trust you had a good reason for killing that bot, #main_first.",

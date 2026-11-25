@@ -734,7 +734,6 @@ local function addTraitInternal(trait)
 		for modId, mod in pairs(mod_loader.mods) do
 			if mod.resourcePath then
 				local possiblePath = mod.resourcePath .. iconPath
-				LOG(possiblePath)
 				if modApi:fileExists(possiblePath) then
 					surface = sdlext.getSurface({ path = possiblePath })
 					if surface and surface:w() > 0 and surface:h() > 0 then

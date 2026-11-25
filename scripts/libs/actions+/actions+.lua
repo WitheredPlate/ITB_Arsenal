@@ -30,7 +30,7 @@ local VERSION = "1.0.1"
 -- Dependencies --
 ------------------
 
---## trait.lua 3.0.1
+--## traitor.lua 1.0.0
 
 
 ---------------
@@ -492,7 +492,8 @@ local function ffrg_Accelerate(pawn, isAccelerate, config)
                 if config.fx then
                     local space = pawn:GetSpace()
                     if not Board:IsTipImage() then
-                        Game:TriggerSound("/ui/general/mech_selection")
+                        --Game:TriggerSound("/ui/general/mech_selection")
+                        Game:TriggerSound("/ui/map/map_open")
                     end
                     if space then
                         Board:AddAnimation(space,"ffrg_ActionsPlus_accelerate_banner",1)
@@ -810,55 +811,62 @@ local function ffrg_onPawnUndoMove(mission, pawn, undonePosition)
     end
 end
 
-Traits:add({
-    func = function(trait,pawn,loc)
+ffrg_Traitor.AddTrait{
+    conditionType = "function",
+    condition = function(pawn)
         if GAME and GAME.ffrg_AcceleratedData and GAME.ffrg_AcceleratedData[pawn:GetId()] then
             local data = GAME.ffrg_AcceleratedData[pawn:GetId()]
             if data.stage and data.stage == 1 then return true end
         end
         return false
     end,
-    icon = "img/combat/icons/icon_accelerated.png",
-    desc_title = "Accelerated",
-    desc_text = "This unit may Move 1 additional time. Moving this unit now will not rely on Acceleration."
-})
-Traits:add({
-    func = function(trait,pawn,loc)
+    title = "Accelerated",
+    description = "This unit may Move an additional time. Moving this unit now will not rely on Acceleration.",
+    icon = GetParentPath(...).."img/combat/icons/icon_accelerated.png",
+    identifier = "ffrg_accelerated_1"
+}
+ffrg_Traitor.AddTrait{
+    conditionType = "function",
+    condition = function(pawn)
         if GAME and GAME.ffrg_AcceleratedData and GAME.ffrg_AcceleratedData[pawn:GetId()] then
             local data = GAME.ffrg_AcceleratedData[pawn:GetId()]
             if data.stage and data.stage == 2 then return true end
         end
         return false
     end,
-    icon = "img/combat/icons/icon_accelerate_engaged.png",
-    desc_title = "Accelerated",
-    desc_text = "This unit may Move 1 additional time. Moving this unit now will use and consume the Acceleration."
-})
-Traits:add({
-    func = function(trait,pawn,loc)
+    title = "Accelerated",
+    description = "This unit may Move an additional time. Moving this unit now will use and consume its Acceleration.",
+    icon = GetParentPath(...).."img/combat/icons/icon_accelerate_engaged.png",
+    identifier = "ffrg_accelerated_2"
+}
+ffrg_Traitor.AddTrait{
+    conditionType = "function",
+    condition = function(pawn)
         if GAME and GAME.ffrg_OverclockedData and GAME.ffrg_OverclockedData[pawn:GetId()] then
             local data = GAME.ffrg_OverclockedData[pawn:GetId()]
             if data.stage and data.stage == 1 then return true end
         end
         return false
     end,
-    icon = "img/combat/icons/icon_overclocked.png",
-    desc_title = "Overclocked",
-    desc_text = "This unit may Act 1 additional time. Acting with this unit now will not rely on Overclocking."
-})
-Traits:add({
-    func = function(trait,pawn,loc)
+    title = "Overclocked",
+    description = "This unit may Act an additional time. Acting with this unit now will not rely on Overclocking.",
+    icon = GetParentPath(...).."img/combat/icons/icon_overclocked.png",
+    identifier = "ffrg_overclocked_1"
+}
+ffrg_Traitor.AddTrait{
+    conditionType = "function",
+    condition = function(pawn)
         if GAME and GAME.ffrg_OverclockedData and GAME.ffrg_OverclockedData[pawn:GetId()] then
             local data = GAME.ffrg_OverclockedData[pawn:GetId()]
             if data.stage and data.stage == 2 then return true end
         end
         return false
     end,
-    icon = "img/combat/icons/icon_overclock_engaged.png",
-    desc_title = "Overclocked",
-    desc_text = "This unit may Act 1 additional time. Acting with this unit now will use and consume the Overclocking."
-})
-
+    title = "Overclocked",
+    description = "This unit may Act an additional time. Acting with this unit now will use and consume its Overclocking.",
+    icon = GetParentPath(...).."img/combat/icons/icon_overclock_engaged.png",
+    identifier = "ffrg_overclocked_2"
+}
 
 --////////////////////////////////--
 
